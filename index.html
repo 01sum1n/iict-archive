@@ -3,29 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO 1: 브라우저 탭에 보일 제목 -->
+
   <title>SUMIN LEE'S ASSIGNMENT ARCHIVE</title>
+
+  <!-- 홈페이지 디자인을 style.css에서 불러옴 -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- TODO 2: 이름 -->
-  <h1>이수민의 과제 아카이브</h1>
+  <main class="archive">
 
-  <!-- TODO 3: 한 줄 소개 -->
-  <p>2026-2 정보문화기술입문 p5.js 과제 모음</p>
+    <header class="header">
+      <p class="eyebrow">INFORMATION CULTURE TECHNOLOGY</p>
 
-  <!-- 과제 목록: href 는 과제 폴더 이름과 똑같이 (대소문자까지) -->
-  <ul>
-    <!-- TODO 4: 과제 1 제목 -->
-    <li><a href="assignment1/">Assignment 1 - Photo</a></li>
+      <h1>이수민의<br>과제 아카이브</h1>
 
-    <!-- TODO 5: 과제 2 제목 -->
-    <li><a href="assignment2/">Assignment 2 - Random</a></li>
+      <p class="intro">
+        2026-2 정보문화기술입문 p5.js 과제 모음
+      </p>
+    </header>
 
-    <!-- (선택) 과제 3을 추가할 때: 아래 줄의 주석을 풀고, assignment3 폴더를 넣는다-->
-    <li><a href="assignment3/">Assignment 3 - Button</a></li>
-    
-  </ul>
+    <section class="assignments">
+      <p class="section-title">ASSIGNMENTS</p>
+
+      <ul>
+        <li>
+          <a href="assignment1/">
+            <span class="number">01</span>
+            <span>Assignment 1 - Photo</span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="assignment2/">
+            <span class="number">02</span>
+            <span>Assignment 2 - Random</span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="assignment3/">
+            <span class="number">03</span>
+            <span>Assignment 3 - Button</span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>SUMIN LEE</span>
+      <span>2026</span>
+    </footer>
+
+  </main>
 
 </body>
 </html>

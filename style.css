@@ -1,0 +1,145 @@
+/* 전체 페이지의 기본 설정 */
+* {
+  box-sizing: border-box;
+}
+
+/* 페이지 여백과 배경 설정 */
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 홈페이지 전체 너비 설정 */
+.archive {
+  width: min(1100px, calc(100% - 40px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 0 24px;
+}
+
+/* 위쪽 작은 분류 제목 */
+.eyebrow {
+  margin: 0 0 70px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: bold;
+}
+
+/* 메인 제목 */
+h1 {
+  margin: 0;
+  font-size: clamp(48px, 9vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+  font-weight: 900;
+}
+
+/* 제목 아래 설명 */
+.intro {
+  max-width: 460px;
+  margin: 32px 0 100px;
+  padding-left: 12px;
+  border-left: 2px solid #111;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 과제 목록의 작은 제목 */
+.section-title {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #111;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: bold;
+}
+
+/* 목록 기본 여백 제거 */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 각각의 과제 줄 */
+li {
+  border-bottom: 1px solid #999;
+}
+
+/* 과제 링크 */
+li a {
+  display: grid;
+  grid-template-columns: 70px 1fr 40px;
+  align-items: center;
+  min-height: 92px;
+  color: #111;
+  text-decoration: none;
+  font-size: clamp(20px, 3vw, 34px);
+  letter-spacing: -0.04em;
+  transition: background-color 0.2s, color 0.2s, padding 0.2s;
+}
+
+/* 과제 번호 */
+.number {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-weight: bold;
+}
+
+/* 오른쪽 화살표 */
+.arrow {
+  text-align: right;
+  font-size: 28px;
+}
+
+/* 마우스를 올렸을 때의 버튼 변화 */
+li a:hover {
+  padding: 0 18px;
+  background: #111;
+  color: #fff;
+}
+
+/* 아래쪽 정보 */
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 120px;
+  padding-top: 14px;
+  border-top: 2px solid #111;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: bold;
+}
+
+/* 휴대폰 화면에서의 조정 */
+@media (max-width: 600px) {
+  .archive {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  .eyebrow {
+    margin-bottom: 52px;
+  }
+
+  .intro {
+    margin-bottom: 70px;
+    font-size: 13px;
+  }
+
+  li a {
+    grid-template-columns: 42px 1fr 28px;
+    min-height: 76px;
+    font-size: 20px;
+  }
+
+  .arrow {
+    font-size: 22px;
+  }
+
+  footer {
+    margin-top: 80px;
+  }
+}
