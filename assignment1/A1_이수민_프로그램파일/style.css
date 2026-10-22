@@ -1,0 +1,21 @@
+html, body { /* 웹페이지 전체와 본문 영역에 적용 */
+  margin: 0; /* 브라우저가 자동으로 넣는 바깥 여백을 제거 */
+  width: 100%; /* 화면 너비를 100% 사용 */
+  height: 100%; /* 화면 높이를 100% 사용 */
+  background-color: black; /* 캔버스 바깥을 검은색으로 만듦 */
+} /* html, body 설정 끝 */
+
+body { /* 실제 화면 내용을 담는 body 영역에 적용 */
+  display: flex; /* 안에 있는 캔버스를 정렬할 수 있게 함 */
+  justify-content: center; /* 가로 방향 가운데 정렬 */
+  align-items: center; /* 세로 방향 가운데 정렬 */
+  overflow: hidden; /* 화면 밖으로 삐져나온 부분을 숨김 */
+} /* body 설정 끝 */
+
+canvas { /* p5.js가 자동으로 만든 캔버스에 적용 */
+  display: block; /* 캔버스 주변의 불필요한 여백을 제거 */
+  max-width: 90vw; /* 캔버스 너비를 화면 너비의 90%보다 크게 하지 않음 */
+  max-height: 90vh; /* 캔버스 높이를 화면 높이의 90%보다 크게 하지 않음 */
+  width: auto; /* 원래 가로세로 비율을 유지 */
+  height: auto; /* 원래 가로세로 비율을 유지 */
+} /* canvas 설정 끝 */
