@@ -1,8 +1,47 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>소리를 담는 그릇 · Sumin Lee</title>
-<link rel="stylesheet" href="../archive.css"></head><body>
-<header><a class="signature" href="../index.html"><i></i>SUMIN LEE</a><span>서울대학교 건축학과　/　2026</span><a class="external" href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></header>
-<main><div class="detail"><a class="back" href="../index.html#hw4">← 작품 목록</a>
- <aside><div class="tag"><b>04</b> Idea Market</div><h1>소리를 담는 그릇</h1><p>벽과 통로를 배치해 음악을 연주하는 3D 웹 악기 제안.</p><img src="../thumbnails/hw4.png" alt="소리를 담는 그릇"><div class="actions"><a href="https://github.com/01sum1n/iict-archive/blob/main/reports/hw4.md">Markdown ↗</a></div></aside>
- <section><p class="guide">기획안의 경로도와 연주 예시를 함께 읽어 보세요. 선은 입자의 진행 방향을, 점은 소리가 나는 지점을 나타냅니다.</p><h2>Sound Vessel</h2><p>소리의 움직임을 눈으로 보고 경로를 직접 바꾸고 싶었다. 도·레·미·파·솔·라·시 가운데 하나를 입자로 발사한다. 입자가 벽과 충돌할 때마다 음이 나며, 벽의 각도는 경로를, 벽 사이의 거리는 반복 간격을 결정한다.</p><h2>공간을 편집하는 연주</h2><p>음정 게이트를 통과하면 옥타브나 반음이 바뀐다. 흡음 천으로 입자를 덮으면 움직임은 계속되지만 소리가 멎는다. 리버브와 에코 구역을 지나면 다음 충돌음에 효과가 붙는다. 수집 그릇에 도·미·솔을 모았다가 동시에 방출해 화음을 만들고, 반복실을 천으로 덮거나 열어 반주를 조절한다.</p><h2>구현과 전시 계획</h2><p>p5.js WEBGL과 p5.sound를 활용하는 3주 계획이다. 첫 주에 입자와 벽 충돌을 구현하고, 다음 주에 게이트와 수집 그릇을 추가한다. 마지막 주에는 음량, 조작, 초기화를 점검한다. 관람객은 노트북에서 정면과 위쪽 시점을 오가며 층과 통로를 편집하고 헤드폰으로 소리를 듣는다.</p><h2>참고한 작업</h2><p>Fingerlab의 Musyc에서 도형의 충돌과 음향 효과를, Dillon Bastan의 Divisions에서 충돌을 MIDI 음으로 바꾸는 방식을 참고했다. 이 제안은 음을 담고 옮기고 덮는 동작으로 3차원 공간을 연주한다. 기획과 레퍼런스 조사, 발표자료 정리에 ChatGPT를 활용했다.</p><a class="ref" href="https://www.fingerlab.net/portfolio/musyc">Musyc ↗</a> <a class="ref" href="https://isotonikstudios.com/product/divisions-by-dillon-bastan/">Divisions ↗</a> <a class="next" href="hw5.html">다음 작품　대구 건축물 연령 지도 →</a></section></div></main>
-<footer><span>이수민　·　정보문화기술입문</span><a href="../index.html">작품 목록 ↑</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Vessel — Sumin Lee</title>
+<script>try{if(localStorage.getItem('iict.language')==='ko')document.documentElement.lang='ko'}catch(e){}</script>
+<link rel="preload" href="../type/light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../archive.css?v=3">
+<script defer src="../archive.js?v=3"></script>
+</head>
+<body class="project">
+<header>
+<a class="signature" href="../index.html"><span lang="en">Sumin Lee</span><span lang="ko">이수민</span></a>
+<nav>
+<a href="../index.html"><span lang="en">Map</span><span lang="ko">작업 지도</span></a>
+<button data-open="index"><span lang="en">Index</span><span lang="ko">목록</span></button>
+<button data-open="about"><span lang="en">About</span><span lang="ko">소개</span></button>
+<button id="language"><span lang="en">한국어</span><span lang="ko">English</span></button>
+</nav>
+</header>
+<main class="article">
+<section class="lead"><div><small><i>04</i>　Idea Market　·　2026</small><h1><span lang="en">Sound Vessel</span><span lang="ko">소리를 담는 그릇</span></h1><p><span lang="en">A proposal for a musical instrument played by moving walls.</span><span lang="ko">벽과 통로를 배치해 음악을 연주하는 3D 웹 악기 제안.</span></p><em><span lang="en">Concept proposal</span><span lang="ko">기획안</span></em></div><figure><img alt="" src="../thumbnails/hw4.png"><figcaption><i>Fig. 4.1　</i><span lang="en">Proposed path of a note</span><span lang="ko">음 입자의 이동 경로 구상</span></figcaption></figure></section>
+<section class="essay"><div class="text">
+<h2><span lang="en">Drawing a rhythm</span><span lang="ko">Sound Vessel</span></h2><p><span lang="en">What would it feel like to reach inside a piece of music and redirect a note? In this proposal, the player launches one of seven notes as a particle. Each collision with a wall sounds the note. The angle of the wall determines where it goes next, and the distance to the next wall sets the beat.</span><span lang="ko">소리의 움직임을 눈으로 보고 경로를 직접 바꾸고 싶었다. 도·레·미·파·솔·라·시 가운데 하나를 입자로 발사한다. 입자가 벽과 충돌할 때마다 음이 나며, 벽의 각도는 경로를, 벽 사이의 거리는 반복 간격을 결정한다.</span></p>
+<h2><span lang="en">Holding a chord</span><span lang="ko">공간을 편집하는 연주</span></h2><p><span lang="en">A gate shifts the pitch by a semitone or an octave. A cloth silences a particle while it keeps moving. Echo and reverb zones colour the next impact. A vessel can collect C, E and G and release them together as a chord. Covering a loop with cloth brings the accompaniment in and out.</span><span lang="ko">음정 게이트를 통과하면 옥타브나 반음이 바뀐다. 흡음 천으로 입자를 덮으면 움직임은 계속되지만 소리가 멎는다. 리버브와 에코 구역을 지나면 다음 충돌음에 효과가 붙는다. 수집 그릇에 도·미·솔을 모았다가 동시에 방출해 화음을 만들고, 반복실을 천으로 덮거나 열어 반주를 조절한다.</span></p>
+<h2><span lang="en">An exhibition plan</span><span lang="ko">구현과 전시 계획</span></h2><p><span lang="en">I planned three weeks of work in p5.js WEBGL and p5.sound. The first week would test collisions, the second would add gates and vessels, and the third would focus on volume, controls and reset. Visitors would edit passages on a laptop, switch between front and overhead views, and listen through headphones.</span><span lang="ko">p5.js WEBGL과 p5.sound를 활용하는 3주 계획이다. 첫 주에 입자와 벽 충돌을 구현하고, 다음 주에 게이트와 수집 그릇을 추가한다. 마지막 주에는 음량, 조작, 초기화를 점검한다. 관람객은 노트북에서 정면과 위쪽 시점을 오가며 층과 통로를 편집하고 헤드폰으로 소리를 듣는다.</span></p>
+<h2><span lang="en">References</span><span lang="ko">참고한 작업</span></h2><p><span lang="en">Fingerlab’s Musyc explores collisions between shapes and sound effects. Dillon Bastan’s Divisions translates collisions into MIDI notes. I drew on both in designing a space where notes can be held, carried and covered. I used ChatGPT for planning, reference research and organising the presentation.</span><span lang="ko">Fingerlab의 Musyc에서 도형의 충돌과 음향 효과를, Dillon Bastan의 Divisions에서 충돌을 MIDI 음으로 바꾸는 방식을 참고했다. 이 제안은 음을 담고 옮기고 덮는 동작으로 3차원 공간을 연주한다. 기획과 레퍼런스 조사, 발표자료 정리에 ChatGPT를 활용했다.</span></p>
+<h2><span lang="en">Reading the diagram</span><span lang="ko">경로도 읽기</span></h2><p><span lang="en">Follow the path in the drawing. Each dot marks a collision that sounds a note.</span><span lang="ko">기획안의 경로도와 연주 예시를 함께 읽어 보세요. 선은 입자의 진행 방향을, 점은 소리가 나는 지점을 나타냅니다.</span></p>
+<a href="hw4.md" download><span lang="en">Original notes in Korean ↓</span><span lang="ko">한국어 보고서 받기 ↓</span></a></div>
+<div class="process"><figure><img alt="" src="../plates/echo.svg"><figcaption><i>Fig. 4.2　</i><span lang="en">Intervals between impacts, schematic study</span><span lang="ko">충돌 사이의 간격을 나타낸 개념도</span></figcaption></figure></div></section>
+<footer><a href="../index.html">← <span lang="en">All works</span><span lang="ko">전체 작품</span></a><a href="hw5.html"><span lang="en">The Age of Daegu</span><span lang="ko">대구 건축물 연령 지도</span> →</a></footer></main>
+<dialog id="index" aria-labelledby="index-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="index-title"><span lang="en">Index</span><span lang="ko">작품 목록</span></h2>
+<ol><li><a href="../reports/hw1.html"><i>01</i><span lang="en">5:31 PM</span><span lang="ko">오후 5시 31분</span><img alt="" src="../thumbnails/hw1.png"></a></li>
+<li><a href="../reports/hw2.html"><i>02</i><span lang="en">Random Order</span><span lang="ko">Random Order</span><img alt="" src="../thumbnails/hw2.png"></a></li>
+<li><a href="../reports/hw3.html"><i>03</i><span lang="en">What’s in My Bag?</span><span lang="ko">What’s in My Bag?</span><img alt="" src="../thumbnails/hw3.png"></a></li>
+<li><a href="../reports/hw4.html"><i>04</i><span lang="en">Sound Vessel</span><span lang="ko">소리를 담는 그릇</span><img alt="" src="../thumbnails/hw4.png"></a></li>
+<li><a href="../reports/hw5.html"><i>05</i><span lang="en">The Age of Daegu</span><span lang="ko">대구 건축물 연령 지도</span><img alt="" src="../thumbnails/hw5.png"></a></li>
+<li><a href="../reports/hw6.html"><i>06</i><span lang="en">Surface Library</span><span lang="ko">Surface Library</span><img alt="" src="../thumbnails/hw6.png"></a></li>
+</ol></dialog>
+<dialog id="about" aria-labelledby="about-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="about-title"><span lang="en">About</span><span lang="ko">소개</span></h2>
+<p><span lang="en">I’m Sumin Lee, an architecture student at Seoul National University. These six projects grew out of things I wanted to look at more closely, from the changing shadows on my walk home to the way a surface wears under my hand.</span><span lang="ko">서울대학교에서 건축을 공부하는 이수민입니다. 하굣길에 길게 드리운 그림자부터 손길에 닳아가는 표면까지, 조금 더 들여다보고 싶은 것들을 여섯 작업에 담았습니다.</span></p>
+<p><span lang="en">Follow a line from a photograph to a drawing, or from one variation to the next. Each image opens the project it belongs to.</span><span lang="ko">선을 따라 사진에서 그림으로, 한 입면에서 다른 입면으로 이동할 수 있습니다. 이미지를 누르면 해당 작업의 제작 과정이 열립니다.</span></p>
+<small><span lang="en">IICT, Autumn 2026</span><span lang="ko">정보문화기술입문, 2026년 가을</span><br><a href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></small></dialog>
+</body></html>

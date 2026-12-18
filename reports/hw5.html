@@ -1,8 +1,47 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대구 건축물 연령 지도 · Sumin Lee</title>
-<link rel="stylesheet" href="../archive.css"></head><body>
-<header><a class="signature" href="../index.html"><i></i>SUMIN LEE</a><span>서울대학교 건축학과　/　2026</span><a class="external" href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></header>
-<main><div class="detail"><a class="back" href="../index.html#hw5">← 작품 목록</a>
- <aside><div class="tag"><b>05</b> Data Visualization</div><h1>대구 건축물 연령 지도</h1><p>대구 9개 구·군에서 오래된 건물과 새 건물이 차지하는 비율을 비교한다.</p><img src="../thumbnails/hw5.png" alt="대구 건축물 연령 지도"><div class="actions"><a href="../assignment5/index.html">작품 실행 ↗</a><a href="https://github.com/01sum1n/iict-archive/blob/main/reports/hw5.md">Markdown ↗</a></div></aside>
- <section><p class="guide">두 지도 중 한 곳에 마우스를 올리면 같은 구·군이 강조되고 오른쪽에 연령별 분포가 나타납니다.</p><h2>익숙한 도시를 두 번 읽기</h2><p>대구에서 살아온 경험을 바탕으로, 익숙한 도시의 어느 곳에 오래된 건축물이 집중되는지 살폈다. 2023년 기준으로 왼쪽은 사용승인 후 30년 이상 지난 건물의 비율을 빨강으로, 오른쪽은 15년 미만의 비율을 초록으로 표시했다. 두 지도 모두 범례는 0–100%로 고정했다.</p><h2>분모와 분자</h2><p>구·군 9곳과 연령 구간 7개의 조합으로 얻은 63개 값을 행정구역 코드로 지도와 연결했다. 각 지역의 7개 구간 합을 분모로 두고, 30년 이상 두 구간 또는 15년 미만 두 구간의 합을 분자로 삼았다. 총 253,322동 중 30년 이상은 133,856동, 15년 미만은 44,501동이다.</p><h2>동구의 예</h2><p>동구에 포인터를 올리면 30년 이상 58.2%, 15년 미만 18.4%가 표시된다. 오른쪽 막대는 각 연령 구간의 비중이다. 포인터가 지도를 벗어나면 대구 전체 집계로 돌아간다.</p><h2>자료 출처</h2><p>대구광역시, 『제2차 대구광역시 녹색건축물 조성계획』(2024), 71–72쪽. AURI·국토교통부, 『지역 녹색건축물 조성계획 수립 매뉴얼』(2025), 40쪽. 지도는 V-World 2023년 7월 29일 배포 경계를 변환하고 단순화했다.</p><a class="next" href="hw6.html">다음 작품　Surface Library →</a></section></div></main>
-<footer><span>이수민　·　정보문화기술입문</span><a href="../index.html">작품 목록 ↑</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Age of Daegu — Sumin Lee</title>
+<script>try{if(localStorage.getItem('iict.language')==='ko')document.documentElement.lang='ko'}catch(e){}</script>
+<link rel="preload" href="../type/light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../archive.css?v=3">
+<script defer src="../archive.js?v=3"></script>
+</head>
+<body class="project">
+<header>
+<a class="signature" href="../index.html"><span lang="en">Sumin Lee</span><span lang="ko">이수민</span></a>
+<nav>
+<a href="../index.html"><span lang="en">Map</span><span lang="ko">작업 지도</span></a>
+<button data-open="index"><span lang="en">Index</span><span lang="ko">목록</span></button>
+<button data-open="about"><span lang="en">About</span><span lang="ko">소개</span></button>
+<button id="language"><span lang="en">한국어</span><span lang="ko">English</span></button>
+</nav>
+</header>
+<main class="article">
+<section class="lead"><div><small><i>05</i>　Data Visualization　·　2026</small><h1><span lang="en">The Age of Daegu</span><span lang="ko">대구 건축물 연령 지도</span></h1><p><span lang="en">Daegu’s oldest and newest buildings, mapped side by side.</span><span lang="ko">대구 9개 구·군에서 오래된 건물과 새 건물이 차지하는 비율을 비교한다.</span></p><a href="../assignment5/index.html"><span lang="en">Open project ↗</span><span lang="ko">작품 실행 ↗</span></a></div><figure><img alt="" src="../plates/city.webp"><figcaption><i>Fig. 5.1　</i><span lang="en">Daegu, all nine districts in 2023</span><span lang="ko">2023년 대구 전체 9개 구·군</span></figcaption></figure></section>
+<section class="essay"><div class="text">
+<h2><span lang="en">A city I know</span><span lang="ko">익숙한 도시를 두 번 읽기</span></h2><p><span lang="en">Having lived in Daegu, I wanted to see where its older buildings are concentrated. The red map shows the share of buildings at least 30 years old in 2023. The green map shows those under 15. Both scales run from zero to 100 percent. Age is measured from the date a building was approved for use.</span><span lang="ko">대구에서 살아온 경험을 바탕으로, 익숙한 도시의 어느 곳에 오래된 건축물이 집중되는지 살폈다. 2023년 기준으로 왼쪽은 사용승인 후 30년 이상 지난 건물의 비율을 빨강으로, 오른쪽은 15년 미만의 비율을 초록으로 표시했다. 두 지도 모두 범례는 0–100%로 고정했다.</span></p>
+<h2><span lang="en">Counting buildings</span><span lang="ko">분모와 분자</span></h2><p><span lang="en">I joined seven age bands across nine districts to their boundaries using district codes. For each district I divided the two oldest or the two youngest bands by the total of all seven. Of 253,322 buildings, 133,856 were at least 30 years old and 44,501 were under 15.</span><span lang="ko">구·군 9곳과 연령 구간 7개의 조합으로 얻은 63개 값을 행정구역 코드로 지도와 연결했다. 각 지역의 7개 구간 합을 분모로 두고, 30년 이상 두 구간 또는 15년 미만 두 구간의 합을 분자로 삼았다. 총 253,322동 중 30년 이상은 133,856동, 15년 미만은 44,501동이다.</span></p>
+<h2><span lang="en">Dong-gu</span><span lang="ko">동구의 예</span></h2><p><span lang="en">Hover over Dong-gu and the figures change to 58.2% and 18.4%. The bars alongside show the share of each age group. Move away from the maps to return to the city totals.</span><span lang="ko">동구에 포인터를 올리면 30년 이상 58.2%, 15년 미만 18.4%가 표시된다. 오른쪽 막대는 각 연령 구간의 비중이다. 포인터가 지도를 벗어나면 대구 전체 집계로 돌아간다.</span></p>
+<h2><span lang="en">Sources</span><span lang="ko">자료 출처</span></h2><p><span lang="en">Daegu Metropolitan City, Second Green Building Plan (2024), pp. 71–72. AURI and the Ministry of Land, Infrastructure and Transport, Regional Green Building Planning Manual (2025), p. 40. District outlines were simplified from V-World boundaries released on 29 July 2023, processed by KnellBalm.</span><span lang="ko">대구광역시, 『제2차 대구광역시 녹색건축물 조성계획』(2024), 71–72쪽. AURI·국토교통부, 『지역 녹색건축물 조성계획 수립 매뉴얼』(2025), 40쪽. 지도는 V-World 2023년 7월 29일 배포 경계를 변환하고 단순화했다.</span></p>
+<a href="https://github.com/KnellBalm/kr-admin-geojson">V-World · KnellBalm ↗</a><h2><span lang="en">Controls</span><span lang="ko">조작 방법</span></h2><p><span lang="en">Hover over either map to highlight the same district on both sides and read its age distribution.</span><span lang="ko">두 지도 중 한 곳에 마우스를 올리면 같은 구·군이 강조되고 오른쪽에 연령별 분포가 나타납니다.</span></p>
+<a href="hw5.md" download><span lang="en">Original notes in Korean ↓</span><span lang="ko">한국어 보고서 받기 ↓</span></a></div>
+<div class="process"><figure><img alt="" src="../thumbnails/hw5.png"><figcaption><i>Fig. 5.2　</i><span lang="en">Dong-gu highlighted on both maps</span><span lang="ko">두 지도에 표시한 동구</span></figcaption></figure></div></section>
+<footer><a href="../index.html">← <span lang="en">All works</span><span lang="ko">전체 작품</span></a><a href="hw6.html"><span lang="en">Surface Library</span><span lang="ko">Surface Library</span> →</a></footer></main>
+<dialog id="index" aria-labelledby="index-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="index-title"><span lang="en">Index</span><span lang="ko">작품 목록</span></h2>
+<ol><li><a href="../reports/hw1.html"><i>01</i><span lang="en">5:31 PM</span><span lang="ko">오후 5시 31분</span><img alt="" src="../thumbnails/hw1.png"></a></li>
+<li><a href="../reports/hw2.html"><i>02</i><span lang="en">Random Order</span><span lang="ko">Random Order</span><img alt="" src="../thumbnails/hw2.png"></a></li>
+<li><a href="../reports/hw3.html"><i>03</i><span lang="en">What’s in My Bag?</span><span lang="ko">What’s in My Bag?</span><img alt="" src="../thumbnails/hw3.png"></a></li>
+<li><a href="../reports/hw4.html"><i>04</i><span lang="en">Sound Vessel</span><span lang="ko">소리를 담는 그릇</span><img alt="" src="../thumbnails/hw4.png"></a></li>
+<li><a href="../reports/hw5.html"><i>05</i><span lang="en">The Age of Daegu</span><span lang="ko">대구 건축물 연령 지도</span><img alt="" src="../thumbnails/hw5.png"></a></li>
+<li><a href="../reports/hw6.html"><i>06</i><span lang="en">Surface Library</span><span lang="ko">Surface Library</span><img alt="" src="../thumbnails/hw6.png"></a></li>
+</ol></dialog>
+<dialog id="about" aria-labelledby="about-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="about-title"><span lang="en">About</span><span lang="ko">소개</span></h2>
+<p><span lang="en">I’m Sumin Lee, an architecture student at Seoul National University. These six projects grew out of things I wanted to look at more closely, from the changing shadows on my walk home to the way a surface wears under my hand.</span><span lang="ko">서울대학교에서 건축을 공부하는 이수민입니다. 하굣길에 길게 드리운 그림자부터 손길에 닳아가는 표면까지, 조금 더 들여다보고 싶은 것들을 여섯 작업에 담았습니다.</span></p>
+<p><span lang="en">Follow a line from a photograph to a drawing, or from one variation to the next. Each image opens the project it belongs to.</span><span lang="ko">선을 따라 사진에서 그림으로, 한 입면에서 다른 입면으로 이동할 수 있습니다. 이미지를 누르면 해당 작업의 제작 과정이 열립니다.</span></p>
+<small><span lang="en">IICT, Autumn 2026</span><span lang="ko">정보문화기술입문, 2026년 가을</span><br><a href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></small></dialog>
+</body></html>

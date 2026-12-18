@@ -1,8 +1,46 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Random Order · Sumin Lee</title>
-<link rel="stylesheet" href="../archive.css"></head><body>
-<header><a class="signature" href="../index.html"><i></i>SUMIN LEE</a><span>서울대학교 건축학과　/　2026</span><a class="external" href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></header>
-<main><div class="detail"><a class="back" href="../index.html#hw2">← 작품 목록</a>
- <aside><div class="tag"><b>02</b> Random</div><h1>Random Order</h1><p>세 층의 기둥을 다시 조합해 고전 건축의 질서를 실험한다.</p><img src="../thumbnails/hw2.png" alt="Random Order"><div class="actions"><a href="../assignment2/index.html">작품 실행 ↗</a><a href="https://github.com/01sum1n/iict-archive/blob/main/reports/hw2.md">Markdown ↗</a></div></aside>
- <section><p class="guide">클릭하면 새 입면이 만들어지고 스페이스바를 누르면 현재 화면이 PNG로 저장됩니다.</p><h2>오더를 따르거나 뒤집기</h2><p>도릭, 이오닉, 코린트식 기둥의 장식과 비례는 건물 정면의 인상을 바꾼다. 세 층에 서로 다른 오더를 얹고, 때로는 같은 오더를 반복하거나 순서를 역전해 본다.</p><h2>무작위로 바뀌는 조건</h2><p>건물 폭, 기둥 수와 간격, 기둥에 새긴 홈의 수, 층별 오더와 창문, 지붕, 색을 random()으로 정한다. 기둥의 차이는 사각형, 선, 타원과 호를 조합해 표현했다.</p><h2>변하지 않는 규칙</h2><p>새로운 정면을 만들 때마다 기둥 사이 간격을 기준으로 창과 출입구를 놓는다. 건물의 폭과 기둥 수가 달라져도 입면의 각 부분이 같은 기준에 맞춰 정렬된다.</p><a class="next" href="hw3.html">다음 작품　What’s in My Bag? →</a></section></div></main>
-<footer><span>이수민　·　정보문화기술입문</span><a href="../index.html">작품 목록 ↑</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Order — Sumin Lee</title>
+<script>try{if(localStorage.getItem('iict.language')==='ko')document.documentElement.lang='ko'}catch(e){}</script>
+<link rel="preload" href="../type/light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../archive.css?v=3">
+<script defer src="../archive.js?v=3"></script>
+</head>
+<body class="project">
+<header>
+<a class="signature" href="../index.html"><span lang="en">Sumin Lee</span><span lang="ko">이수민</span></a>
+<nav>
+<a href="../index.html"><span lang="en">Map</span><span lang="ko">작업 지도</span></a>
+<button data-open="index"><span lang="en">Index</span><span lang="ko">목록</span></button>
+<button data-open="about"><span lang="en">About</span><span lang="ko">소개</span></button>
+<button id="language"><span lang="en">한국어</span><span lang="ko">English</span></button>
+</nav>
+</header>
+<main class="article">
+<section class="lead"><div><small><i>02</i>　Random　·　2026</small><h1><span lang="en">Random Order</span><span lang="ko">Random Order</span></h1><p><span lang="en">How many façades can you make with three classical orders?</span><span lang="ko">세 층의 기둥을 다시 조합해 고전 건축의 질서를 실험한다.</span></p><a href="../assignment2/index.html"><span lang="en">Open project ↗</span><span lang="ko">작품 실행 ↗</span></a></div><figure><img alt="" src="../plates/rose.webp"><figcaption><i>Fig. 2.1　</i><span lang="en">A wide front with a triangular pediment</span><span lang="ko">삼각형 박공을 올린 넓은 입면</span></figcaption></figure></section>
+<section class="essay"><div class="text">
+<h2><span lang="en">Three storeys</span><span lang="ko">오더를 따르거나 뒤집기</span></h2><p><span lang="en">A Doric column has a different weight from a slender Corinthian one. I tried stacking the Doric, Ionic and Corinthian orders in different sequences, sometimes repeating a single order across all three floors.</span><span lang="ko">도릭, 이오닉, 코린트식 기둥의 장식과 비례는 건물 정면의 인상을 바꾼다. 세 층에 서로 다른 오더를 얹고, 때로는 같은 오더를 반복하거나 순서를 역전해 본다.</span></p>
+<h2><span lang="en">What changes</span><span lang="ko">무작위로 바뀌는 조건</span></h2><p><span lang="en">Each new drawing varies the width of the building, the number and spacing of columns, their fluting and the order of each floor. The windows, roof and palette also change. Rectangles, lines, ellipses and arcs give each capital its profile.</span><span lang="ko">건물 폭, 기둥 수와 간격, 기둥에 새긴 홈의 수, 층별 오더와 창문, 지붕, 색을 random()으로 정한다. 기둥의 차이는 사각형, 선, 타원과 호를 조합해 표현했다.</span></p>
+<h2><span lang="en">What holds</span><span lang="ko">변하지 않는 규칙</span></h2><p><span lang="en">The distance between two columns sets out the windows and doors. Even as the façade grows wider or gains another bay, the openings stay aligned with the structure.</span><span lang="ko">새로운 정면을 만들 때마다 기둥 사이 간격을 기준으로 창과 출입구를 놓는다. 건물의 폭과 기둥 수가 달라져도 입면의 각 부분이 같은 기준에 맞춰 정렬된다.</span></p>
+<h2><span lang="en">Controls</span><span lang="ko">조작 방법</span></h2><p><span lang="en">Click to draw another façade. Press the space bar to save the current elevation as a PNG.</span><span lang="ko">클릭하면 새 입면이 만들어지고 스페이스바를 누르면 현재 화면이 PNG로 저장됩니다.</span></p>
+<a href="hw2.md" download><span lang="en">Original notes in Korean ↓</span><span lang="ko">한국어 보고서 받기 ↓</span></a></div>
+<div class="process"><figure><img alt="" src="../plates/slate.webp"><figcaption><i>Fig. 2.2　</i><span lang="en">Two bays under a curved roof</span><span lang="ko">곡선 지붕 아래 두 개의 창</span></figcaption></figure><figure><img alt="" src="../plates/chalk.webp"><figcaption><i>Fig. 2.3　</i><span lang="en">Three bays and a stepped roofline</span><span lang="ko">세 칸의 창과 계단식 지붕선</span></figcaption></figure></div></section>
+<footer><a href="../index.html">← <span lang="en">All works</span><span lang="ko">전체 작품</span></a><a href="hw3.html"><span lang="en">What’s in My Bag?</span><span lang="ko">What’s in My Bag?</span> →</a></footer></main>
+<dialog id="index" aria-labelledby="index-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="index-title"><span lang="en">Index</span><span lang="ko">작품 목록</span></h2>
+<ol><li><a href="../reports/hw1.html"><i>01</i><span lang="en">5:31 PM</span><span lang="ko">오후 5시 31분</span><img alt="" src="../thumbnails/hw1.png"></a></li>
+<li><a href="../reports/hw2.html"><i>02</i><span lang="en">Random Order</span><span lang="ko">Random Order</span><img alt="" src="../thumbnails/hw2.png"></a></li>
+<li><a href="../reports/hw3.html"><i>03</i><span lang="en">What’s in My Bag?</span><span lang="ko">What’s in My Bag?</span><img alt="" src="../thumbnails/hw3.png"></a></li>
+<li><a href="../reports/hw4.html"><i>04</i><span lang="en">Sound Vessel</span><span lang="ko">소리를 담는 그릇</span><img alt="" src="../thumbnails/hw4.png"></a></li>
+<li><a href="../reports/hw5.html"><i>05</i><span lang="en">The Age of Daegu</span><span lang="ko">대구 건축물 연령 지도</span><img alt="" src="../thumbnails/hw5.png"></a></li>
+<li><a href="../reports/hw6.html"><i>06</i><span lang="en">Surface Library</span><span lang="ko">Surface Library</span><img alt="" src="../thumbnails/hw6.png"></a></li>
+</ol></dialog>
+<dialog id="about" aria-labelledby="about-title">
+<button class="close"><span lang="en">Close ×</span><span lang="ko">닫기 ×</span></button><h2 id="about-title"><span lang="en">About</span><span lang="ko">소개</span></h2>
+<p><span lang="en">I’m Sumin Lee, an architecture student at Seoul National University. These six projects grew out of things I wanted to look at more closely, from the changing shadows on my walk home to the way a surface wears under my hand.</span><span lang="ko">서울대학교에서 건축을 공부하는 이수민입니다. 하굣길에 길게 드리운 그림자부터 손길에 닳아가는 표면까지, 조금 더 들여다보고 싶은 것들을 여섯 작업에 담았습니다.</span></p>
+<p><span lang="en">Follow a line from a photograph to a drawing, or from one variation to the next. Each image opens the project it belongs to.</span><span lang="ko">선을 따라 사진에서 그림으로, 한 입면에서 다른 입면으로 이동할 수 있습니다. 이미지를 누르면 해당 작업의 제작 과정이 열립니다.</span></p>
+<small><span lang="en">IICT, Autumn 2026</span><span lang="ko">정보문화기술입문, 2026년 가을</span><br><a href="https://github.com/01sum1n/iict-archive">GitHub ↗</a></small></dialog>
+</body></html>
