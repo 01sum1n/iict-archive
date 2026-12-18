@@ -32,6 +32,8 @@ button,nav a{min-height:42px;display:inline-flex;align-items:center;justify-cont
 .plate{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*min(1vw,1.66vh));aspect-ratio:var(--a);transform:translate(-50%,-50%);-webkit-user-drag:none}
 .crop{position:absolute;inset:0;overflow:hidden;background:white;transition:transform .38s ease}
 .crop img{position:absolute;max-width:none;pointer-events:none}
+.home :is(.plate, #index li a) img{filter:grayscale(100%);transition:filter .36s ease}
+.home :is(.plate, #index li a):is(:hover,:focus-visible,:active) img{filter:grayscale(0%)}
 .plate i{position:absolute;top:calc(100% + 4px);left:0;white-space:nowrap;font-size:14px;line-height:1}
 .plate:is(:hover,:focus-visible){z-index:1}
 .plate:is(:hover,:focus-visible) .crop{transform:scale(1.055)}
@@ -64,6 +66,9 @@ dialog li a:hover{font-style:italic}
 dialog li i{font-size:.86rem}
 dialog li img{margin-left:auto;width:58px;height:40px;object-fit:contain;object-position:right}
 dialog p{font-size:1.24rem;line-height:1.34;margin-bottom:1rem}
+#about address{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;font-style:normal;margin-top:1.45rem;user-select:text;-webkit-user-select:text}
+#about address a{padding:2px 0}
+#about address a:hover{text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:.18em}
 dialog small{display:block;margin-top:1.6rem;line-height:1.6}
 .article{margin:0 auto;width:min(86%,1480px)}
 .lead,.essay{display:grid;grid-template-columns:37fr 53fr;gap:9%;align-items:start}
