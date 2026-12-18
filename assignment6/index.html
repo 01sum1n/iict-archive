@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Library</title>
+<link rel="stylesheet" href="style.css">
+<script src="assets/p5.min.js"></script><script defer src="sketch.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./">surface library</a><div class="top-actions"><button id="load-project">Open project</button><button id="save-project">Save project</button><button id="export" class="solid">Export image ↗</button></div></header>
+<main class="studio">
+<section class="collection panel">
+<div class="section-heading"><h1>Collect</h1></div>
+<div class="source-tabs"><button id="image-tab" class="active" aria-pressed="true">Image</button><button id="camera-tab" aria-pressed="false">Camera</button></div>
+<div class="source-wrap"><canvas id="source" width="600" height="600" aria-label="Drag to select a surface"></canvas><div id="camera-placeholder" hidden><button id="enable-camera">Enable camera ↗</button></div></div>
+<div class="source-actions"><button id="upload">Import image ↗</button><button id="capture" class="solid">Collect +</button></div>
+<div class="motion-capture"><button id="record-motion" disabled>Record 2 seconds ↗</button><span id="record-state" aria-live="polite"></span></div>
+<div class="drawer-title"><h2>Material drawer</h2><span id="material-count">0</span></div>
+<div id="materials" class="materials"></div>
+<div class="material-life"><div><span id="material-kind">Still</span><span id="material-duration">1 frame</span></div><canvas id="material-preview" width="240" height="80" aria-label="Material preview"></canvas><div class="material-life-footer"><span id="memory-count">Untouched</span><button id="heal-material">Restore ↺</button></div></div>
+<div class="selected-info"><label for="material-name">Material name</label><input id="material-name" maxlength="36"><div><span id="material-origin"></span><button id="delete-material">Remove −</button></div></div>
+<button class="help-button" id="help-button">How to use ↗</button>
+</section>
+<section class="workspace panel">
+<div class="workspace-header"><h2>Compose</h2><div class="history"><button id="undo" aria-label="Undo">↶</button><button id="redo" aria-label="Redo">↷</button><button id="clear">Clear</button></div></div>
+<nav class="creation-tools" aria-label="Canvas tools"><button data-tool="select" class="active" aria-pressed="true">Select ↖</button><button data-tool="type">Typography</button><button data-tool="pattern">Pattern</button><button data-tool="stamp">Stamp</button><button data-tool="brush">Brush</button></nav>
+<div class="artboard-surround"><div id="artboard"></div></div>
+<form id="canvas-form" class="canvas-size"><label for="canvas-width">Canvas</label><input type="number" id="canvas-width" aria-label="Canvas width" value="1000" min="100" max="4096" step="1"><span>×</span><input type="number" id="canvas-height" aria-label="Canvas height" value="1000" min="100" max="4096" step="1"><span>px</span><button type="submit">Resize</button></form>
+</section>
+<aside class="inspector panel">
+<div class="section-heading"><h2>Material effects</h2><label class="effect-switch"><input type="checkbox" id="effect-enabled"><span id="effect-state">Off</span></label></div>
+<div class="effect-tools" role="group" aria-label="Material transformation"><button data-effect="touch" class="active">Touch<small>Motion only</small></button><button data-effect="wear">Wear<small>Leave traces</small></button><button data-effect="heal">Heal<small>Repair traces</small></button></div>
+<div class="control"><label for="material-behavior">Behavior</label><select id="material-behavior"><option value="still">Still</option><option value="replay">Replay captured time</option><option value="flow">Flow on contact</option></select></div>
+<div class="control"><label for="touch-radius">Contact size<output id="touch-radius-value">65</output></label><input id="touch-radius" type="range" min="20" max="140" value="65"></div>
+<div class="time-control"><div><span id="time-label">Time</span><span id="time-readout">Still</span></div><div class="time-track"><div id="time-progress"></div></div><div class="time-controls"><button id="preview-motion">Play ↗</button><button id="rewind-motion">Rewind ↶</button></div></div>
+<div class="inspector-subheading">Tool settings</div>
+<div class="control" data-for="type"><label for="type-text">Text</label><textarea id="type-text" maxlength="100" rows="2" spellcheck="false">a</textarea></div>
+<div class="control"><label for="size"><span id="size-label">Size</span><output id="size-value">160</output></label><input id="size" type="range" min="10" max="1000" value="160"></div>
+<div class="control"><label for="texture-scale">Surface scale<output id="texture-value">100%</output></label><input id="texture-scale" type="range" min="25" max="250" value="100"></div>
+<div class="control"><label for="rotation">Rotation<output id="rotation-value">0°</output></label><input id="rotation" type="range" min="-180" max="180" value="0"></div>
+<div class="control" data-for="pattern brush"><label for="spacing">Spacing<output id="spacing-value">12</output></label><input id="spacing" type="range" min="0" max="100" value="12"></div>
+<div class="control" data-for="pattern stamp brush"><label for="mark-shape">Shape</label><select id="mark-shape"><option value="triangle">Triangle</option><option value="square" selected>Square</option><option value="circle">Circle</option><option value="ring">Ring</option><option value="cross">Cross</option></select></div>
+<div class="control checkbox-control"><label for="monochrome">Monochrome</label><input id="monochrome" type="checkbox"></div>
+<div class="control"><label>Paper</label><div class="paper-buttons"><button data-paper="white" class="active">White</button><button data-paper="black">Black</button></div></div>
+<div class="inspector-subheading layer-heading"><span>Layers</span><div><button id="layer-up" aria-label="Bring layer forward">↑</button><button id="layer-down" aria-label="Send layer backward">↓</button><button id="delete-layer" aria-label="Delete layer">−</button></div></div>
+<div id="layers" class="layers"></div>
+</aside>
+</main>
+<footer class="bottom-bar"><span id="status" role="status" aria-live="polite"></span><button id="reset">Reset studio</button></footer>
+<input id="image-file" type="file" accept="image/*" hidden><input id="project-file" type="file" accept="application/json,.json" hidden><video id="camera" muted playsinline hidden></video>
+<dialog id="help"><button id="close-help" class="close" aria-label="Close">×</button><h2>Surface Library</h2><p>Import an image or select a camera region. Collect a still surface or record two seconds of movement.</p><p>All tools share one canvas. Choose Typography and click to place text. Drag a rectangle with Pattern, click with Stamp, or paint with Brush. Select moves existing layers.</p><p>Enable Material effects to interact instead of drawing. Touch plays motion without changing the surface. Wear leaves permanent traces while you press and rub. Heal removes those traces.</p><p>A material shares its traces across every layer that uses it. Save project preserves the canvas, captured frames and memories. Export image saves the current moment without selection outlines.</p><p>Canvas resizing preserves each element’s proportions. Elements may extend beyond the paper after resizing.</p><p>All image processing happens in your browser. Flow is a digital behavior, not a physical measurement.</p></dialog>
+</body></html>
